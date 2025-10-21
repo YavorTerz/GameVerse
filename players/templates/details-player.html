@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main>
+    <!-- Player's Profile Details Section -->
+
+    <section id="details">
+        <div id="details-wrapper">
+
+            <!-- player nickname -->
+            <h2>{{ player.nickname }}</h2>
+
+            <!-- player image if Pro -->
+            {% if player.is_pro %}
+                <img id="details-img" src="{% static 'images/player-pro.png' %}" alt="profile img" />
+            {% else %}
+                <img id="details-img" src="{% static 'images/player-regular.png' %}" alt="profile img" />
+            {% endif %}
+
+            <!-- email -->
+            <p id="extra-data"><span>Email: </span>{{ player.email }}</p>
+
+            <!-- achievements if provided -->
+            {% if player.achievements %}
+                <p id="extra-data"><span>Achievements: </span>{{ player.achievements }}</p>
+            {% endif %}
+
+            <div id="info-wrapper">
+                <div id="details-description">
+
+                    <p><span>Player's Top Games:</span></p>
+                    <ul>
+                        {% for game in top_games %}
+                            <li>Challenge level {{ game.level }}: {{ game.title }} ({{ game.platform }}), released on {{ game.release_date }}</li>
+                        {% empty %}
+                            <li>No games available</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+                <div id="action-buttons">
+                    <a href="{% url 'edit_player' %}" id="edit-btn">Edit</a>
+                    <a href="{% url 'delete_player' %}" id="delete-btn">Delete</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

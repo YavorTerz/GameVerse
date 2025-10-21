@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <!-- Edit Game -->
+    <section id="edit">
+        <div class="form">
+            <h2>Edit Game</h2>
+
+            <form method="post" action="">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div>
+                    <label for="{{ form.title.id_for_label }}">Title:</label>
+                    {{ form.title.errors }}
+                    {{ form.title }}
+                </div>
+
+                <div>
+                    <label for="{{ form.platform.id_for_label }}">Platform:</label>
+                    {{ form.platform.errors }}
+                    {{ form.platform }}
+                </div>
+
+                <div>
+                    <label for="{{ form.release_date.id_for_label }}">Release Date:</label>
+                    {{ form.release_date.errors }}
+                    {{ form.release_date }}
+                </div>
+
+                <div>
+                    <label for="{{ form.level.id_for_label }}">Challenge Level:</label>
+                    {{ form.level.errors }}
+                    {{ form.level }}
+                </div>
+
+                <div>
+                    <label for="{{ form.screenshot_url.id_for_label }}">Screenshot URL:</label>
+                    {{ form.screenshot_url.errors }}
+                    {{ form.screenshot_url }}
+                </div>
+
+                <button type="submit">Edit</button>
+            </form>
+
+        </div>
+    </section>
+</main>
+{% endblock %}

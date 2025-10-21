@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <!-- Edit Player's Profile -->
+    <section id="register">
+        <div class="form">
+            <h2>Edit Player's Profile</h2>
+
+            <!-- Edit Player's Profile Form -->
+            <form class="register-form" method="post" action="">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <div>
+                    <label for="{{ form.nickname.id_for_label }}">Nickname:</label>
+                    <div class="helptext" id="id_nickname_helptext">{{ form.nickname.help_text }}</div>
+                    {{ form.nickname.errors }}
+                    {{ form.nickname }}
+                </div>
+
+                <div>
+                    <label for="{{ form.achievements.id_for_label }}">Achievements:</label>
+                    <div class="helptext" id="id_achievements_helptext">{{ form.achievements.help_text }}</div>
+                    {{ form.achievements.errors }}
+                    {{ form.achievements }}
+                </div>
+
+                <div>
+                    <label for="{{ form.is_pro.id_for_label }}">Are you a Pro Player?</label>
+                    {{ form.is_pro }}
+                </div>
+
+                <button type="submit">Edit</button>
+            </form>
+
+        </div>
+    </section>
+</main>
+{% endblock %}

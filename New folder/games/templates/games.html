@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <!-- Games page -->
+
+    {% if games %}
+        <h2>Found {{ games.count }} game{{ games.count|pluralize }}:</h2>
+    {% else %}
+        <h2>No games found. Post your first one.</h2>
+    {% endif %}
+
+    <section id="dashboard">
+        {% for game in games %}
+            <div class="post">
+
+                <!-- Display max 2 words of the game title -->
+                <h3 class="title">
+                   {% with game.title|cut:" "|slice:":20" as short_title %}
+                       {{ short_title }}{% if game.title|length > 20 %}…{% endif %}
+                   {% endwith %}
+                </h3>
+
+                <!-- Display game screenshot or default -->
+                <img
+                  src="{{ game.screenshot_url|default:'/static/images/game-default.png' }}"
+                  alt="{{ game.title }} img"
+                />
+
+                <!-- Display challenge level -->
+                <p class="description"><strong>Challenge level: </strong>{{ game.level }}</p>
+
+                <!-- Details button (adjust URL name as needed) -->
+                <a class="details-btn" href="{% url 'details_game' game.id %}">Details</a>            </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

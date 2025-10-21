@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <!-- Game Details -->
+    <section id="details">
+        <div id="details-wrapper">
+            <h2>Game Details</h2>
+
+            <!-- game screenshot or default -->
+            <img src="{{ game.screenshot_url|default:'/static/images/game-default.png' }}" alt="{{ game.title }} img" />
+
+            <!-- game title -->
+            <p id="details-title">
+                {{ game.title }}
+            </p>
+
+            <div id="info-wrapper">
+                <div id="details-description">
+
+                    <!-- game release date formatted as "d M Y" -->
+                    <p class="description">
+                        <span>Release date: </span>{{ game.release_date|date:"d M Y" }}
+                    </p>
+
+                    <!-- game challenge level -->
+                    <p class="description">
+                        <span>Challenge level: </span>{{ game.level }}
+                    </p>
+
+                    <!-- game platform -->
+                    <p>
+                        <span>Platform: </span>{{ game.platform }}
+                    </p>
+                </div>
+
+                <!--Edit and Delete buttons -->
+                <div id="action-buttons">
+                    <a href="{% url 'edit_game' game.id %}" id="edit-btn">Edit</a>
+                    <a href="{% url 'delete_game' game.id %}" id="delete-btn">Delete</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+{% endblock %}

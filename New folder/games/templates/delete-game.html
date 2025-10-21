@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <section id="edit">
+        <div class="form">
+            <h2>Delete Game</h2>
+
+            <form class="edit-form" method="post" action="">
+                {% csrf_token %}
+                <div>
+                    <label for="id_title">Title:</label>
+                    <input type="text" id="id_title" value="{{ game.title }}" readonly>
+
+                </div>
+
+                <div>
+                    <label for="id_level">Challenge Level:</label>
+                    <input type="number" id="id_level" value="{{ game.level }}" readonly>
+
+                </div>
+
+                <div>
+                    <label for="id_screenshot_url">Screenshot URL:</label>
+                    <input type="url" id="id_screenshot_url" value="{{ game.screenshot_url }}" readonly>
+
+                </div>
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}
